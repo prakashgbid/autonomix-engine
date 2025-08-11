@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "o-s-a-autonomous"
+version = "0.1.0"
+description = "Extracted from OSA - Autonomous AI System"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "OSA Contributors", email = "osa@omnimind.ai"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/prakashgbid/o-s-a-autonomous"
+Documentation = "https://prakashgbid.github.io/o-s-a-autonomous"
+Repository = "https://github.com/prakashgbid/o-s-a-autonomous"
+Issues = "https://github.com/prakashgbid/o-s-a-autonomous/issues"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
