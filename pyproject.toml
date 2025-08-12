@@ -3,14 +3,14 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "o-s-a-autonomous"
+name = "autonomix"
 version = "0.1.0"
-description = "Extracted from OSA - Autonomous AI System"
+description = "Autonomous AI engine that intelligently determines and executes tasks"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "OSA Contributors", email = "osa@omnimind.ai"},
+    {name = "Autonomix Contributors", email = "hello@autonomix.ai"},
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -20,10 +20,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/prakashgbid/o-s-a-autonomous"
-Documentation = "https://prakashgbid.github.io/o-s-a-autonomous"
-Repository = "https://github.com/prakashgbid/o-s-a-autonomous"
-Issues = "https://github.com/prakashgbid/o-s-a-autonomous/issues"
+Homepage = "https://github.com/prakashgbid/autonomix-engine"
+Documentation = "https://prakashgbid.github.io/autonomix-engine"
+Repository = "https://github.com/prakashgbid/autonomix-engine"
+Issues = "https://github.com/prakashgbid/autonomix-engine/issues"
 
 [tool.black]
 line-length = 100

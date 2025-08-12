@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Advanced usage example for o_s_a_autonomous"""
+"""Advanced usage example for Autonomix"""
 
 import asyncio
-from o_s_a_autonomous import OSAAutonomous
+from autonomix import AutonomixEngine
 
 
 async def advanced_example():
@@ -11,10 +11,10 @@ async def advanced_example():
     config = {
         # TODO: Add configuration options
     }
-    instance = OSAAutonomous(config)
+    engine = AutonomixEngine(config)
     
     # TODO: Add advanced usage examples
-    print(f"Advanced usage with {instance}")
+    print(f"Advanced Autonomix engine with config: {engine}")
 
 
 if __name__ == "__main__":

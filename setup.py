@@ -1,4 +1,4 @@
-"""Setup configuration for o-s-a-autonomous"""
+"""Setup configuration for Autonomix"""
 
 from setuptools import setup, find_packages
 
@@ -6,17 +6,14 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="o-s-a-autonomous",
+    name="autonomix",
     version="0.1.0",
-    author="OSA Contributors",
-    author_email="osa@omnimind.ai",
-    description="
-    Autonomous OSA that automatically determines what to do
-    based on user input without manual mode switching.
-    ",
+    author="Autonomix Contributors",
+    author_email="hello@autonomix.ai",
+    description="Autonomous AI engine that intelligently determines and executes tasks without manual mode switching.",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/prakashgbid/o-s-a-autonomous",
+    url="https://github.com/prakashgbid/autonomix-engine",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     classifiers=[

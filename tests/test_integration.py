@@ -1,7 +1,7 @@
-"""Integration tests for o_s_a_autonomous"""
+"""Integration tests for Autonomix"""
 
 import pytest
-from o_s_a_autonomous import OSAAutonomous
+from autonomix import AutonomixEngine
 
 
 @pytest.mark.integration

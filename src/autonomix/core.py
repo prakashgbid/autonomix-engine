@@ -1,7 +1,8 @@
-"""Core implementation of o-s-a-autonomous"""
+import pendulum
+import orjson
+"""Core implementation of Autonomix autonomous AI engine"""
 
 import asyncio
-import json
 import logging
 import re
 import subprocess
@@ -9,7 +10,7 @@ from typing import Dict, List, Optional, Any, Tuple
 from datetime import datetime
 from pathlib import Path
 from enum import Enum
-from .logger import setup_logger
+from .utils import setup_logger
 from .langchain_engine import get_langchain_engine, LANGCHAIN_AVAILABLE
 from .self_learning import get_learning_system, LearningDomain, FeedbackType
 from .task_planner import get_task_planner, TaskType, TaskPriority
@@ -26,7 +27,7 @@ import subprocess
 
 
 class IntentType(Enum):
-    """Types of user intents OSA can detect"""
+    """Types of user intents Autonomix can detect"""
     CODE_GENERATION = 'code_generation'
     CODE_DEBUG = 'code_debug'
     CODE_REFACTOR = 'code_refactor'
@@ -38,18 +39,18 @@ class IntentType(Enum):
     ANALYSIS = 'analysis'
     GENERAL_CHAT = 'general_chat'
     SYSTEM_TASK = 'system_task'
-class OSAAutonomous:
+class AutonomixEngine:
     """
-    Autonomous OSA that automatically determines what to do
+    Autonomous AI engine that intelligently determines what to do
     based on user input without manual mode switching.
     """
 
     def __init__(self, config: Optional[Dict[str, Any]]=None):
-        """Initialize autonomous OSA."""
+        """Initialize Autonomix engine."""
         self.config = config or {}
         self.model = self.config.get('model', 'llama3.2:3b')
         self.verbose = self.config.get('verbose', False)
-        self.logger = setup_logger('OSA-Auto', level='DEBUG' if self.verbose else 'INFO')
+        self.logger = setup_logger('Autonomix-Engine', level='DEBUG' if self.verbose else 'INFO')
         self.langchain_engine = None
         if LANGCHAIN_AVAILABLE:
             try:
@@ -125,11 +126,11 @@ class OSAAutonomous:
         self.task_context = {}
         self.learning_memory = []
         self.intent_patterns = {IntentType.CODE_GENERATION: ['write.*(?:code|function|script|program|app)', 'create.*(?:function|script|program|app|code)', 'implement', 'build.*(?:app|program|script|function)', 'generate.*(?:script|code|function)', 'code.*for', 'develop', 'make.*(?:function|program|script)'], IntentType.CODE_DEBUG: ['debug', 'fix.*(?:error|bug|issue|problem)', 'error', 'not working', 'throwing.*error', 'bug', 'issue.*code', 'problem.*(?:with|in).*code', 'crash', 'exception', 'help.*fix'], IntentType.CODE_REFACTOR: ['refactor', 'improve.*code', 'optimize', 'clean.*up', 'make.*(?:better|cleaner|faster)', 'performance', 'faster', 'efficient'], IntentType.DEEP_THINKING: ['think.*(?:deeply|about)', 'philosophy', 'contemplate', 'reflect', 'ponder', 'meditate', 'consciousness', 'deep.*(?:dive|thought)', 'explore.*concept', 'nature of'], IntentType.PROBLEM_SOLVING: ['solve', 'how.*(?:do|can|to)', 'figure.*out', 'calculate', 'work.*out', 'find.*solution', 'resolve', 'equation', 'math'], IntentType.LEARNING: ['learn', 'teach.*(?:me|about)', 'explain.*how', 'understand', 'study', 'tutorial', 'guide', 'walk.*through', 'lesson', 'course'], IntentType.EXPLANATION: ['what.*is', 'explain(?!.*how)', 'describe', 'tell.*about', 'how.*does', 'why.*(?:is|does|are)', 'define', 'meaning', 'definition'], IntentType.CREATIVE: ['create.*(?:story|poem|tale|narrative)', 'write.*(?:story|poem|creative|fiction)', 'imagine', 'creative', 'design.*(?:story|character)', 'brainstorm', 'ideas.*for', 'invent.*story'], IntentType.ANALYSIS: ['analyze', 'evaluate', 'assess', 'review', 'examine', 'investigate', 'compare', 'critique', 'pros.*cons', 'advantages.*disadvantages'], IntentType.SYSTEM_TASK: ['run.*command', 'execute', 'terminal', 'system.*(?:command|task)', 'list.*files', 'file.*operation', 'directory', 'process']}
-        self.logger.info('OSA Autonomous system initialized')
+        self.logger.info('Autonomix autonomous system initialized')
 
     async def initialize(self):
-        """Initialize OSA systems."""
-        self.logger.info('🚀 Starting OSA Autonomous systems...')
+        """Initialize Autonomix systems."""
+        self.logger.info('🚀 Starting Autonomix autonomous systems...')
         if self.persistent_memory:
             critical_context = self.persistent_memory.export_critical_context()
             self.logger.info('Loaded persistent context from previous sessions')
@@ -172,7 +173,7 @@ class OSAAutonomous:
                 self.logger.info('🔌 MCP servers started')
             except Exception as e:
                 self.logger.error(f'Failed to start MCP servers: {e}')
-        self.logger.info('✅ OSA Autonomous ready!')
+        self.logger.info('✅ Autonomix engine ready!')
 
     def detect_intent(self, user_input: str) -> Tuple[IntentType, float]:
         """
@@ -199,17 +200,17 @@ class OSAAutonomous:
         return emoji_map.get(intent, '🤖')
 
     def _map_intent_to_task_type(self, intent: IntentType) -> str:
-        """Map OSA intent to LangChain task type"""
+        """Map Autonomix intent to LangChain task type"""
         intent_mapping = {IntentType.CODE_GENERATION: 'coding', IntentType.CODE_DEBUG: 'coding', IntentType.CODE_REFACTOR: 'coding', IntentType.DEEP_THINKING: 'reasoning', IntentType.PROBLEM_SOLVING: 'reasoning', IntentType.ANALYSIS: 'reasoning', IntentType.LEARNING: 'rag_query', IntentType.EXPLANATION: 'reasoning', IntentType.CREATIVE: 'creative', IntentType.GENERAL_CHAT: 'general', IntentType.SYSTEM_TASK: 'general'}
         return intent_mapping.get(intent, 'general')
 
     def _map_intent_to_learning_domain(self, intent: IntentType) -> LearningDomain:
-        """Map OSA intent to learning domain"""
+        """Map Autonomix intent to learning domain"""
         mapping = {IntentType.CODE_GENERATION: LearningDomain.CODING, IntentType.CODE_DEBUG: LearningDomain.CODING, IntentType.CODE_REFACTOR: LearningDomain.CODING, IntentType.DEEP_THINKING: LearningDomain.PROBLEM_SOLVING, IntentType.PROBLEM_SOLVING: LearningDomain.PROBLEM_SOLVING, IntentType.LEARNING: LearningDomain.KNOWLEDGE, IntentType.EXPLANATION: LearningDomain.KNOWLEDGE, IntentType.CREATIVE: LearningDomain.CONVERSATION, IntentType.ANALYSIS: LearningDomain.PROBLEM_SOLVING, IntentType.GENERAL_CHAT: LearningDomain.CONVERSATION, IntentType.SYSTEM_TASK: LearningDomain.BEHAVIOR}
         return mapping.get(intent, LearningDomain.CONVERSATION)
 
     def _map_intent_to_task_type_planner(self, intent: IntentType) -> TaskType:
-        """Map OSA intent to task planner type"""
+        """Map Autonomix intent to task planner type"""
         mapping = {IntentType.CODE_GENERATION: TaskType.CODING, IntentType.CODE_DEBUG: TaskType.CODING, IntentType.CODE_REFACTOR: TaskType.CODING, IntentType.DEEP_THINKING: TaskType.ANALYSIS, IntentType.PROBLEM_SOLVING: TaskType.ANALYSIS, IntentType.LEARNING: TaskType.RESEARCH, IntentType.EXPLANATION: TaskType.COMMUNICATION, IntentType.CREATIVE: TaskType.CREATIVE, IntentType.ANALYSIS: TaskType.ANALYSIS, IntentType.GENERAL_CHAT: TaskType.COMMUNICATION, IntentType.SYSTEM_TASK: TaskType.SYSTEM}
         return mapping.get(intent, TaskType.ANALYSIS)
 
@@ -240,7 +241,7 @@ class OSAAutonomous:
         status_emoji = self.get_status_emoji(intent)
         status_msg = f"{status_emoji} Detected: {intent.value.replace('_', ' ').title()} (confidence: {confidence:.0%})"
         self.logger.info(status_msg)
-        self.conversation_context.append({'input': user_input, 'intent': intent.value, 'timestamp': datetime.now().isoformat()})
+        self.conversation_context.append({'input': user_input, 'intent': intent.value, 'timestamp': pendulum.now().isoformat()})
         if self.persistent_memory:
             self.persistent_memory.store_memory(content=f'User Query: {user_input}\nIntent: {intent.value}', memory_type=MemoryType.CONTEXT, priority=MemoryPriority.MEDIUM, metadata={'intent': intent.value, 'confidence': confidence})
         if await self._should_use_multi_agent(user_input, intent):
@@ -369,7 +370,7 @@ class OSAAutonomous:
         self.logger.debug('📖 Teaching mode activated...')
         prompt = f'As an expert teacher, help learn:\n{user_input}\n\nStructure:\n1. Core concepts\n2. Step-by-step explanation\n3. Practical examples\n4. Common pitfalls\n5. Practice exercises'
         response = await self._generate_response(prompt)
-        self.learning_memory.append({'topic': user_input, 'lesson': response[:500], 'timestamp': datetime.now().isoformat()})
+        self.learning_memory.append({'topic': user_input, 'lesson': response[:500], 'timestamp': pendulum.now().isoformat()})
         return response
 
     async def _handle_explanation(self, user_input: str) -> str:
@@ -404,7 +405,7 @@ class OSAAutonomous:
     async def _generate_response(self, prompt: str) -> str:
         """Generate response using Ollama."""
         if not self.client:
-            return 'OSA is running in simulation mode (Ollama not connected)'
+            return 'Autonomix is running in simulation mode (Ollama not connected)'
         try:
             if self.conversation_context:
                 recent_context = self.conversation_context[-3:]
@@ -446,7 +447,7 @@ class OSAAutonomous:
         return '\n\n'.join(thoughts)
 
     def get_status(self) -> Dict[str, Any]:
-        """Get current OSA status."""
+        """Get current Autonomix engine status."""
         status = {'model': self.model, 'conversations': len(self.conversation_context), 'learning_entries': len(self.learning_memory), 'last_intent': self.conversation_context[-1]['intent'] if self.conversation_context else None, 'ollama_connected': self.client is not None}
         if self.langchain_engine:
             langchain_status = self.langchain_engine.get_system_status()
@@ -479,8 +480,8 @@ class OSAAutonomous:
         return status
 
     async def shutdown(self):
-        """Shutdown OSA gracefully."""
-        self.logger.info('Shutting down OSA Autonomous...')
+        """Shutdown Autonomix engine gracefully."""
+        self.logger.info('Shutting down Autonomix engine...')
         if self.langchain_engine:
             try:
                 await self.langchain_engine.shutdown()
@@ -493,4 +494,4 @@ class OSAAutonomous:
                 self.logger.info('✓ MCP servers stopped')
             except Exception as e:
                 self.logger.error(f'Error stopping MCP servers: {e}')
-        self.logger.info('✓ OSA Autonomous shutdown complete')
+        self.logger.info('✓ Autonomix engine shutdown complete')

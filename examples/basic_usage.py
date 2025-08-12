@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Basic usage example for o_s_a_autonomous"""
+"""Basic usage example for Autonomix"""
 
-from o_s_a_autonomous import OSAAutonomous
+from autonomix import AutonomixEngine
 
 
 def main():
     """Main example function"""
-    # Initialize
-    instance = OSAAutonomous()
+    # Initialize Autonomix engine
+    engine = AutonomixEngine()
     
     # TODO: Add actual usage examples
-    print(f"Using {instance}")
+    print(f"Autonomix engine initialized: {engine}")
 
 
 if __name__ == "__main__":

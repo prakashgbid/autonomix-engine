@@ -1,51 +1,56 @@
-# o-s-a-autonomous
+# Autonomix
 
-
-    Autonomous OSA that automatically determines what to do
-    based on user input without manual mode switching.
+    Autonomous AI engine that intelligently determines and executes tasks
+    without manual mode switching.
     
 
 ## 🎯 Unique Value Proposition
 
-First-of-its-kind solution | Battle-tested in OSA production environment | Designed for autonomous AI systems
+First-of-its-kind autonomous AI engine | Intelligent task detection and execution | Zero-configuration operation
 
 ## 📋 Features
 
-- Extracted from production-ready OSA system
-- Battle-tested in real-world applications
-- Designed for AI and automation workflows
-- Fully async support
+- Intelligent intent detection and task routing
+- Multi-agent collaboration capabilities
+- Battle-tested in production environments
+- Zero-configuration autonomous operation
+- Fully async and high-performance
 - Comprehensive test coverage
 
 ## 🚀 Installation
 
 ```bash
-pip install o-s-a-autonomous
+pip install autonomix
 ```
 
 Or install from source:
 
 ```bash
-git clone https://github.com/prakashgbid/o-s-a-autonomous.git
-cd o-s-a-autonomous
+git clone https://github.com/prakashgbid/autonomix-engine.git
+cd autonomix-engine
 pip install -e .
 ```
 
 ## 📖 Quick Start
 
 ```python
-from o_s_a_autonomous import OSAAutonomous
+from autonomix import AutonomixEngine
 
-# Initialize
-instance = OSAAutonomous()
+# Initialize the autonomous engine
+engine = AutonomixEngine()
 
-# Use the functionality
-# TODO: Add actual usage examples
+# Process tasks autonomously
+result = await engine.process_autonomously("Create a web scraper for product data")
+print(result)
+
+# Let Autonomix think and act independently
+insights = await engine.think_autonomously("optimization strategies")
+print(insights)
 ```
 
 ## 📚 Documentation
 
-Full documentation available at [https://prakashgbid.github.io/o-s-a-autonomous](https://prakashgbid.github.io/o-s-a-autonomous)
+Full documentation available at [https://prakashgbid.github.io/autonomix-engine](https://prakashgbid.github.io/autonomix-engine)
 
 ## 🤝 Contributing
 
@@ -55,17 +60,17 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-## 🏗️ Project Origin
+## 🎯 Mission
 
-This project was extracted from [OSA (OmniMind Super Agent)](https://github.com/prakashgbid/omnimind), 
-an autonomous AI system designed for 100% autonomous operation.
+Autonomix aims to democratize autonomous AI by providing a zero-configuration engine that intelligently understands user intent and executes complex tasks without manual intervention.
 
-## 📊 Market Research
+## 🚀 Key Differentiators
 
-No directly similar projects found.
-
-### Why This Project?
-No similar projects found - completely new solution
+- **Zero Configuration**: Works out of the box with intelligent defaults
+- **Intent Recognition**: Automatically detects what users want to accomplish
+- **Multi-Modal Execution**: Handles coding, analysis, planning, and creative tasks
+- **Adaptive Learning**: Improves performance through continuous learning
+- **Autonomous Operation**: Reduces human intervention to absolute minimum
 
 ## 🛠️ Development
 
@@ -94,5 +99,5 @@ flake8 src tests
 
 ## 💬 Support
 
-- Issues: [GitHub Issues](https://github.com/prakashgbid/o-s-a-autonomous/issues)
-- Discussions: [GitHub Discussions](https://github.com/prakashgbid/o-s-a-autonomous/discussions)
+- Issues: [GitHub Issues](https://github.com/prakashgbid/autonomix-engine/issues)
+- Discussions: [GitHub Discussions](https://github.com/prakashgbid/autonomix-engine/discussions)

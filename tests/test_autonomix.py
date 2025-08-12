@@ -1,19 +1,19 @@
-"""Tests for o_s_a_autonomous"""
+"""Tests for Autonomix"""
 
 import pytest
-from o_s_a_autonomous import OSAAutonomous
+from autonomix import AutonomixEngine
 
 
-class TestOSAAutonomous:
-    """Test cases for OSAAutonomous"""
+class TestAutonomixEngine:
+    """Test cases for AutonomixEngine"""
     
     def test_import(self):
         """Test that the package can be imported"""
-        assert OSAAutonomous is not None
+        assert AutonomixEngine is not None
     
     def test_initialization(self):
         """Test initialization"""
-        instance = OSAAutonomous()
+        instance = AutonomixEngine()
         assert instance is not None
     
     # TODO: Add actual tests based on functionality
@@ -22,4 +22,4 @@ class TestOSAAutonomous:
 @pytest.fixture
 def sample_instance():
     """Fixture for creating test instance"""
-    return OSAAutonomous()
+    return AutonomixEngine()
