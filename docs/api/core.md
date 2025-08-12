@@ -1,3 +1,6 @@
 # Core API Reference
 
-::: o_s_a_autonomous.core
+::: autonomix.core
+    options:
+      show_source: true
+      show_bases: true
